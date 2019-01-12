@@ -70,6 +70,7 @@ Let's assume a very general function.
 By differentiating this equation w.r.t. x and multiplying v, we get retardation rate :
 
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn%20(1).png?raw=true)
+
 So, this is the value of retardation, we require to stop the vehicle.
 
 If full brakes are applied, tyres will get locked and hence there is a great possibility of slipping,
