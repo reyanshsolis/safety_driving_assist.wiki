@@ -1,4 +1,5 @@
-###The Following Braking System are incorporated in our Automatic Braking Assistance 
+### The Automatic Braking Algorithm includes the following Braking Systems  
+
 *	**Anti-Lock Braking System (ABS)** Anti-lock brakes stop the wheels 
 from locking up in a panic braking situation. They sense the motion of 
 each wheel and detect skidding or severe braking. If skidding or massive
@@ -36,4 +37,15 @@ anti-lock brakes, and even assisted steering in order to achieve its
 goal, but the reality is you’re probably still going to crash. 
 An FCA, like an FCM or FCW, will help reduce the severity of a crash. 
 ________________________________________________________________________
+
+Algorithm :
+
+Using 2D-LiDAR/ RADAR(cheap option), distance of the nearest object
+ahead is calculated. (let's this be = y)
+
+Safe Braking Distance is calculated which includes reaction time factor,
+min. braking distance and safety factor  ( = z)
+This is an quadratic function of present speed of vehicle : 
+z = (initial speed of vehicle at z)x(avg. reaction time of driver)
+	+ ((speed of vehicle)^2)/(2x(rate of retardation at maximum braking))
 
