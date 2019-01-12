@@ -48,3 +48,6 @@ min. braking distance and safety factor  ( = z)
 
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.gif?raw=true)
 
+![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.png?raw=true)
+
+![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn%20(1).png?raw=true)
