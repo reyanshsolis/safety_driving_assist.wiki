@@ -45,7 +45,8 @@ ahead is calculated. (let's this be = y)
 
 Safe Braking Distance is calculated which includes reaction time factor,
 min. braking distance and safety factor  ( = z)
-This is an quadratic function of present speed of vehicle : 
+z= f(speed)
+![](https://lh3.googleusercontent.com/9eIywHKM8eRbk3Qw9LpXmHyvck1CyH-qhH7Ej8P6C6QHlN0kR4KTRnKoY0NhyAcjbAlXEcCrf6V7KywPAnAyxHNc9HhVO5I5a7hp9Q9Szh3gi11X82rRPHRyMRtljhc5Y9P8ZTCVnmqd5-0lkdc5zAk7VQw_rATNq-8nRAcySUkWiVv42JX8TiEWcqCcdh4OD7eOc3u_C1kTx372cr-PIsjUNCCyauQ8_GT_S-z7cLJl8FZEMyvM_Z7MOGA1xX84RY4EeT1tvz26DD2-IWkGzk4p8n1xPfOFFu93Z-CSu9u-kilqKsuORjLBri3lv1IqF07fekZuFLpHIgSRu7n7LT7x8bmnJkFxndrh4r-QEVHIRnlXQL5m0X9jO0X8jAPxD06JV_zf3FXCiwRm9W2qoCt4hQP6wzY-sdvEWAGeFR4cdb3U7n9ex60KSlfFcPoToXNHGn7dV23Ie72WRGOInm1WBZN2n87Fj7EP0AByAs-blKJ6G0TIwrLslco7aLmvPNg2cbKk6z_kJxS_k3sNx0zrAeTNMJFc2IQ1JL3fEl8RVYYguvbHo0SQkvHSV3w2JZmhEKP_rPbgp8RoDMIZfKyY1UbjptaokVwvusNQtl8_e6g8rqpIseXE_TTGhboMAgcaalWUJbWRAmtizqwlneI=w232-h45-no)
 z = (initial speed of vehicle at z)x(avg. reaction time of driver)
 	+ ((speed of vehicle)^2)/(2x(rate of retardation at maximum braking))
 
