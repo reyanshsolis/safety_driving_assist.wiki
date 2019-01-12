@@ -57,15 +57,21 @@ If x < z
 
 Let's derive the Retardation Rate required to bring the Car to stop:
 The speed vs distance graph is shown in the graph. 
+
 ![](https://www.mathworks.com/help/examples/simulink_product/win64/sldemo_absbrake_03.png)
+
 Let's assume a very general function. 
 (So that we can change parameters and train the system to give best result)
+
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.png?raw=true)
 (alpha and beta are tuning parameters)
+
 By differentiating this equation w.r.t. x and multiplying v, we get retardation rate :
+
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn%20(1).png?raw=true)
 So, this is the value of retardation, we require to stop the vehicle.
 
 If full brakes are applied, tyres will get locked and hence there is a great possibility of slipping,
 So, we use the ABS Algorithm, which releases the brake in pulses when the tyres gets locked and keeps the slip ratio near it's peak value to obtain the maximum efficiency.
+
 ![](https://github.com/reyanshsolis/myFolder/blob/master/oie_50SsIy03JC6u.png?raw=true)
