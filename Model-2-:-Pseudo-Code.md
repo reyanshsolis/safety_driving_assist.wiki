@@ -14,7 +14,7 @@ AUTO_BRAKE LEVEL is calculated by : ( = z)
 
 If (distance of nearest object/traffic in line of path (given by RADAR or LiDAR)) < z
    *Emergency Braking System is activated*
-BRAKING SYSTEM ALGORITHM IS EXPLAINED IN Autonomous_Braking_Algorithm Wiki.
+BRAKING SYSTEM ALGORITHM IS EXPLAINED IN [Autonomous_Braking_Algorithm Wiki](https://github.com/reyanshsolis/safety_driving_assist/wiki/Autonomous-Braking-Algorithm)
 
 _______________________________________________________________________________
 
