@@ -4,6 +4,7 @@ AttentionScore -= 2*(speed of vehicle)*(Count of continuous frames with Eyes Clo
 
 WARNING LEVEL and AUTO_BRAKE LEVEL are also function of Speed of Vehicle : 
 AUTO_BRAKE LEVEL is calculated by : ( = z)
+
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.gif?raw=true)
 
 * v0 : is the speed of the vehicle at the time Emergency Braking was deployed
@@ -17,10 +18,10 @@ BRAKING SYSTEM ALGORITHM IS EXPLAINED IN Autonomous_Braking_Algorithm Wiki.
 
 _______________________________________________________________________________
 
-Model 3: 
+## Model 3: 
   Includes GPS and other Sensors data for complete Localisation and Use PID with the required value of Retardation and actual value of Retardation.
 
-Model 4:
+## Model 4:
   Quadratic Lane Curve Fitting Technique gives us as an Quadratic equation that fits the lane most closely,
 We can therefore calculate the Radius of Curvature of the turn using monocular Camera, and thus determine Safe Turning Speed for the car, and warn driver if the speed is above this limit or restrict the speed of the car to the Safe Limit Speed for the Turn. 
 
