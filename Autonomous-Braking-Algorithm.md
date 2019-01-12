@@ -38,18 +38,34 @@ goal, but the reality is you’re probably still going to crash.
 An FCA, like an FCM or FCW, will help reduce the severity of a crash. 
 ________________________________________________________________________
 
-Algorithm :
+##Algorithm :
 
 Using 2D-LiDAR/ RADAR(cheap option), distance of the nearest object
-ahead is calculated. (let's this be = y)
+ahead is calculated. (let's this be = x)
 
 Safe Braking Distance is calculated which includes reaction time factor,
 min. braking distance and safety factor  ( = z)
 
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.gif?raw=true)
+v0 is the speed of the vehicle at the time Emergency Braking was deployed
+tr is the avg. reaction time (taken as 2 sec.)
+a is the Retardation due to Maximum Braking Force
+lamda - is the safety multiplier as Maximum Braking Force will not be used to stop (0.7<lamda<0.9)   
 
+If x < z
+   *Emergency Braking System is activated*
+
+Let's derive the Retardation Rate required to bring the Car to stop:
+The speed vs distance graph is shown in the graph. 
 ![](https://www.mathworks.com/help/examples/simulink_product/win64/sldemo_absbrake_03.png)
-
+Let's assume a very general function. 
+(So that we can change parameters and train the system to give best result)
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.png?raw=true)
-
+(alpha and beta are tuning parameters)
+By differentiating this equation w.r.t. x and multiplying v, we get retardation rate :
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn%20(1).png?raw=true)
+So, this is the value of retardation, we require to stop the vehicle.
+
+If full brakes are applied, tyres will get locked and hence there is a great possibility of slipping,
+So, we use the ABS Algorithm, which releases the brake in pulses when the tyres gets locked and keeps the slip ratio near it's peak value to obtain the maximum efficiency.
+![](https://github.com/reyanshsolis/myFolder/blob/master/oie_50SsIy03JC6u.png?raw=true)
