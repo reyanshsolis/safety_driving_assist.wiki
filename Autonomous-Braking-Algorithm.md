@@ -47,10 +47,11 @@ Safe Braking Distance is calculated which includes reaction time factor,
 min. braking distance and safety factor  ( = z)
 
 ![](https://github.com/reyanshsolis/myFolder/blob/master/CodeCogsEqn.gif?raw=true)
-v0 is the speed of the vehicle at the time Emergency Braking was deployed
-tr is the avg. reaction time (taken as 2 sec.)
-a is the Retardation due to Maximum Braking Force
-lamda - is the safety multiplier as Maximum Braking Force will not be used to stop (0.7<lamda<0.9)   
+
+* v0 : is the speed of the vehicle at the time Emergency Braking was deployed
+* tr : is the avg. reaction time (taken as 2 sec.)
+* a : is the Retardation due to Maximum Braking Force
+* lamda : is the safety multiplier as Maximum Braking Force will not be used to stop (0.7<lamda<0.9)   
 
 If x < z
    *Emergency Braking System is activated*
