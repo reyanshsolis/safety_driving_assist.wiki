@@ -40,6 +40,8 @@ ________________________________________________________________________
 
 ## Algorithm :
 
+![](https://github.com/reyanshsolis/myFolder/blob/master/img2.jpg?raw=true)
+
 Using 2D-LiDAR/ RADAR(cheap option)/Stereo camera, distance of the nearest object
 ahead is calculated. (let's this be = x)
 
