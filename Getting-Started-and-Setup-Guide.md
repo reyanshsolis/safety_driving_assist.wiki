@@ -6,7 +6,7 @@ The placement of camera should be selected in accordance with four constraints
    * Direct light from other vehicles or street lights should not fall on the camera.
    * Effect of vehicle vibration should be minimum.
 
-2. Setup the PYNQ board and Connect the camera’s output to HDMI In port of PYNQ. (if camera being used has a different output port type then use an converter adaptor.
+2. Setup the PYNQ board and Connect the camera’s output to USB port and Monitor's Input to HDMI-OUT port of PYNQ. (if camera being used has a different output port type then use an converter adaptor.
 
 3. Connect the Audio Out Line from PYNQ board to CAN Bus Interface to connect it with Car’s Stereo Audio System, if CAN is not present then a physical alarm can be set up which can be controlled by GPIO pins of PYNQ board. 
 
