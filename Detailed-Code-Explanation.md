@@ -10,12 +10,20 @@
 ## DROWSY DRIVER CODE : 
  
 ```
+ Program to determine the alertness of a driver while driving.  
+
 import cv2
 import dlib
 import time
 import imutils
 import argparse
 import numpy as np
+
+#importing PYNQ Overlays: 
+from pynq.overlays.base import BaseOverlay
+from pynq import Overlay
+from pynq.lib.video import *
+
 from threading import Thread
 from collections import OrderedDict
 from imutils.video import VideoStream
@@ -27,6 +35,22 @@ SHAPE_PREDICTOR_PATH = "/home/rey/shape_predictor_68_face_landmarks.dat"
 Files are imported into the program and path for trained wights is provided.
 
 ```
+base = Overlay('base.bit')
+
+Mode = VideoMode(640,480,24)
+hdmi_out = base.video.hdmi_out
+hdmi_out.configure(Mode,PIXEL_BGR)
+hdmi_out.start()
+
+frame_out_w = 1366
+frame_out_h = 768
+```
+Initializing overlay and configuring HDMI output to Monitor Resolution
+
+```
+# Compute the ratio of eye landmark distances to determine 
+# if a person is blinking
+
 def eye_aspect_ratio(eye):
 
     vertical_A = dist.euclidean(eye[1], eye[5])
@@ -105,38 +129,49 @@ Find the absolute distance between the top and bottom lips using the topmost lan
 ```
 # Constant for the eye aspect ratio to indicate drowsiness 
 EYE_AR_THRESH = 0.25
-# Constant for the number of consecutive frames the eye (closed) must be below the threshold
+# Constant for the number of consecutive frames the 
+#eye (closed) must be below the threshold
 EYE_AR_CONSEC_FRAMES = 10
 # Initialize the frame counter
 FRAME_COUNTER = 0
 # Boolean to indicate if the alarm is going off
 IS_ALARM_ON = False
 #yawning distance threshold 
-YAWN_DIST = 26
+YAWN_DIST = 32
 #Maximum Positive Attention Score : 
+
 AttentionScoreMax = 80000
 AttentionScore = AttentionScoreMax
 #Warning Level
-WarningLevel = 40000
-autoBrakeLevel = 6000
+WarningLevel = 50000
+autoBrakeLevel = 3000
 #error frame 
 error_frame_thres = 2
 YAWN_MIN_FRAME_COUNT = 10
+CAL_AVG_EAR=0
+ear_flag=0
+avg_ear_sum=0
 ```
 All the threshold values and variables are initialized.
 
 ```
 def warningAlert():
     print (" WARNING ALERT !!! ")
-    output_text = " Attention Score " + str(AttentionScore)
-    cv2.putText(frame,output_text,(30,300),cv2.FONT_HERSHEY_COMPLEX, 1,(0,255,127),2)
+    output_text = "WARNING! ALERT !" + str(AttentionScore)
+    cv2.putText(frame,output_text,(50,100),
+        cv2.FONT_HERSHEY_COMPLEX, 2,(0,0,255),2)
     return
 ```
 This function gives an alert on the screen and outputs the attention score of the driver.
+Funtion printing alert warning on screen and return attenion score of driver
+Compare the attention score and threshold attention level  
 
 ```
-def autoBrakeLevel():
+def autoBrakeAlert():
     print (" AUTO BRAKE !!! ")
+    output_text = "AUTO BRAKE " + str(AttentionScore)
+    cv2.putText(frame,output_text,(50,250),
+        cv2.FONT_HERSHEY_COMPLEX, 2,(0,0,255),4)
     return
 ```
 This function when called executes the CAN protocol for hardware level implementations 
@@ -146,11 +181,15 @@ def checkWarning():
     if(AttentionScore < WarningLevel):
         warningAlert()
     if(AttentionScore < autoBrakeLevel):
-        autoBrakeLevel()
+        autoBrakeAlert()
+    return
 ```
 Compare the attention score and threshold attention level.
 
 ```
+# Take a bounding predicted by dlib and convert it
+# to the format (x, y, w, h) as normally handled in OpenCV
+
 def rect_to_bb(rect):
     x = rect.left()
     y = rect.top()
@@ -163,18 +202,29 @@ def rect_to_bb(rect):
 Take a bounding predicted by dlib and convert it to the format (x, y, w, h) as normally handled in OpenCV.
 
 ```
+# The dlib face landmark detector will return a shape object 
+# containing the 68 (x, y)-coordinates of the facial landmark regions.
+# This fucntion converts the above object to a NumPy array.
+
 def shape_to_np(shape, dtype = 'int'):
+    # initialize the list of (x, y)-coordinates
     coords = np.zeros((68, 2), dtype = dtype)
     
+    # loop over the 68 facial landmarks and convert them
+    # to a 2-tuple of (x, y)-coordinates
     for i in range(0, 68):
         coords[i] = (shape.part(i).x, shape.part(i).y)
-        
+    
+    # return the list of (x, y)-coordinates    
     return coords
 ```
 The dlib face landmark detector will return a shape object containing 
 the 68 (x, y)-coordinates of the facial landmark regions. This fucntion converts the above object to a NumPy array.
 
 ```
+# define a dictionary that maps the indexes of the facial
+# landmarks to specific face regions
+
 FACIAL_LANDMARKS_IDXS = OrderedDict([
     ("mouth", (48, 68)),
     ("right_eyebrow", (17, 22)),
@@ -188,13 +238,25 @@ FACIAL_LANDMARKS_IDXS = OrderedDict([
 This function define a dictionary that maps the indexes of the facial landmarks to specific face regions.
 
 ```
+# initialize dlib's face detector (HOG-based)
 detector = dlib.get_frontal_face_detector()
+
+# create the facial landmark predictor
 predictor = dlib.shape_predictor(SHAPE_PREDICTOR_PATH)
+
+# grab the indexes of the facial landmarks for the left and
+# right eye, respectively
 (leStart, leEnd) = FACIAL_LANDMARKS_IDXS['left_eye']
 (reStart, reEnd) = FACIAL_LANDMARKS_IDXS['right_eye']
+
+# Streaming from a web-cam
+
 vs = VideoStream(src = 0).start()
 fileStream = False
 time.sleep(1.0)
+
+# Variables for yawn detection and frame count are initialized 
+
 yawns = 0
 yawn_status = False 
 FRAME_COUNTER_YAWN =0
@@ -211,33 +273,43 @@ while True:
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     rects = detector(gray, 0)
     image_landmarks, lip_distance = mouth_open(frame)
+    out.write(frame)
+    
+    #Printing attention score and distance between lips
     prev_yawn_status = yawn_status  
     print ("lip distance: ", lip_distance)
     print ("AttentionScore: ", AttentionScore)
-    if (lip_distance > YAWN_DIST):
+    
+    # Master code for yawn detection and attention scoring
+    # along with time of yawning
+    if (lip_distance > YAWN_DIST and ear_flag == 2):
+        #start_time = time.time()
         FRAME_COUNTER_YAWN +=1
         yawn_status == True
         print ("Frame Count: ", FRAME_COUNTER)
-        if(FRAME_COUNTER_YAWN > YAWN_MIN_FRAME_COUNT): 
+
+        # Attention scorer part
+        if(FRAME_COUNTER_YAWN > YAWN_MIN_FRAME_COUNT):
                 AttentionScore -=2*FRAME_COUNTER
-                cv2.putText(frame, "Subject is Yawning",(50,450),cv2.FONT_HERSHEY_COMPLEX, 1,(0,0,255),2)
+                cv2.putText(frame, "Subject is Yawning",(50,450),
+                    cv2.FONT_HERSHEY_COMPLEX, 1,(0,0,255),2)
                 checkWarning()
             
     else:
         yawn_status == False
         if (AttentionScore < AttentionScoreMax):
-            AttentionScore +=10
+            AttentionScore +=100
             checkWarning()
-            
+
+                 
     if prev_yawn_status == True and yawn_status == False:
         yawns += 1
         FRAME_COUNTER_YAWN = 0
-```
-Master code of this program - It gets the yawn status and counts the number of frames for a yawning period. It then ammends the attention score of the driver based on the frame count which is directly related to the drowsiness of the driver. Also it keeps a account of no. of yawns by a person.
 
-```
     cv2.imshow('Live Landmarks', image_landmarks )
-    cv2.imshow('Yawn Detection', frame )
+    
+    ##Checking Drowsiness of Driver : 
+
     for rect in rects:
         # determine the facial landmarks for the face region, then
         # convert the facial landmark (x, y)-coordinates to a NumPy array
@@ -261,17 +333,32 @@ Master code of this program - It gets the yawn status and counts the number of f
         cv2.drawContours(frame, [leftEyeHull], -1, (0, 255, 0), 1)
         cv2.drawContours(frame, [rightEyeHull], -1, (0, 255, 0), 1)
         
-        # check to see if the eye aspect ratio is below the blink
-        # threshold, and if so, increment the blink frame counter
-        if avgEAR < EYE_AR_THRESH:
+
+        #Configures Eyes Aspect Ratio according to the driver's 
+        #eyes by taking avg. of 100 frames
+        if(CAL_AVG_EAR < 100):
+            cv2.putText(frame, "CONFIGURING E.A.R.", (20, 60),
+             cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 0, 0), 4)
+            ear_flag=1
+            avg_ear_sum+=avgEAR
+            CAL_AVG_EAR +=1
+        else:
+            if(CAL_AVG_EAR == 100):
+                CAL_AVG_EAR = 200
+                avgEAR = 0.95*(avg_ear_sum/100)
+                ear_flag=2
+
+        if (avgEAR < EYE_AR_THRESH and ear_flag == 2):
             FRAME_COUNTER_EYES += 1
             
             # if the eyes were closed for a sufficient number of
             # then sound the alarm
             if FRAME_COUNTER_EYES >= EYE_AR_CONSEC_FRAMES:
-                cv2.putText(frame, 'DROWSINESS ALERT!!!', (10, 30), 
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
-                AttentionScore-=20*FRAME_COUNTER_EYES
+                cv2.putText(frame, 'DROWSINESS ALERT!!!', (10, 30),
+                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+                AttentionScore-=40*FRAME_COUNTER_EYES
+                if(AttentionScore <=0):
+                    AttentionScore=0
                 checkWarning()
             
         # check to see if the eye aspect ratio is below the blink
@@ -283,23 +370,34 @@ Master code of this program - It gets the yawn status and counts the number of f
 This fragment of the code computes the area of eyes and decides the drowsiness of the driver. It also ammends the attention score but with a very low weight as compared to that of a yawn. It checks if the eyes are closed for sufficient amount of time as well.
 
 ```
+            
         # draw the computed eye aspect ratio for the frame
-        cv2.putText(frame, "EAR: {:.2f}".format(avgEAR), (300, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
+        cv2.putText(frame, "EAR: {:.2f}".format(avgEAR), (300, 30),
+         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
         output_text = " Attention Score " + str(AttentionScore)
-        cv2.putText(frame,output_text,(30,300),cv2.FONT_HERSHEY_COMPLEX, 1,(0,255,127),2)
-        #cv2.putText(frame, output_text, (30, 300), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
-
+        cv2.putText(frame,output_text,(30,300),
+            cv2.FONT_HERSHEY_COMPLEX, 1,(0,255,127),2)
+        
     # show the frame
-    cv2.imshow('Frame', frame)
+    #cv2.imshow('Frame', frame)
+
+    #OUTPUT through HDMI on MONITOR : 
+    outframe = hdmi_out.newframe()
+    outframe[0:480,0:640,:] = frame[0:480,0:640,:]
+    hdmi_out.writeframe(outframe)
+
+    #saving Result
+    result.write(frame)
+
     key = cv2.waitKey(1) & 0xFF
     
-    # if the `q` key was pressed, break from the loop
-    if key == ord('q'):
-        break
 
 # Cleanup
 cv2.destroyAllWindows()
 vs.stop()
+hdmi_out.stop()
+del hdmi_out
+out.release()
 ```
 This is the last part of the code which combines all the above modeules into one program and displays the live result on the screen.
 _________________________________________________________________________________________
