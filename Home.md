@@ -6,8 +6,6 @@ This wiki will guide you from our problem statement to our solution with a detai
 
 **[Solution Idea Explanation:]()** Under this you can find our solution idea and how we implemented it in PYNQ-Z2 board.
 
-**[Models of this Project:]()** Under this you can find  4 models of the solution proposed by us.
-
 **[Model-1: Pseudo Code:]()** Rough explanation of code for Model-1.
 
 **[Model-2: Pseudo Code:]()** Rough explanation of code for Model-1.
@@ -18,4 +16,4 @@ This wiki will guide you from our problem statement to our solution with a detai
 
 **[Detailed Code Explanation:]()** It contains a detailed explanation of the code of Model-1.
 
-**[Autonomous Braking Algorithm:]()** jo likhna h likh dena
+**[Autonomous Braking Algorithm:]()** Our algorithm for effective braking is explained.
