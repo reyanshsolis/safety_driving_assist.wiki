@@ -12,10 +12,10 @@ This wiki will guide you from our problem statement to our solution with a detai
 
 **[Model-2: Pseudo Code:]()** Rough explanation of code for Model-1.
 
-**[Getting Started and Setup Guide:]()** Wire connection and all steps to setup the board is explained under this.
+**[Getting Started and Setup Guide:]()** Wire connections and all steps to setup the board is explained under this.
 
 **[Results:]()** Contains our Results of testing. 
 
-**[Detailed Code Explanation:]()** It contains detailed explanation of the code of Model-1.
+**[Detailed Code Explanation:]()** It contains a detailed explanation of the code of Model-1.
 
 **[Autonomous Braking Algorithm:]()** jo likhna h likh dena
