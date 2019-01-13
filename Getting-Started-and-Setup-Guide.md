@@ -11,6 +11,4 @@ The placement of camera should be selected in accordance with four constraints
 3. Connect the Audio Out Line from PYNQ board to CAN Bus Interface to connect it with Car’s Stereo Audio System, if CAN is not present then a physical alarm can be set up which can be controlled by GPIO pins of PYNQ board. 
 
 PYNQ SETUP GUIDE : 
-**Follow the given link for setting up your PYNG-Z2 board**
-[link](https://pynq.readthedocs.io/en/latest/getting_started/pynq_z2_setup.html)
-
+**Follow the given [link](https://pynq.readthedocs.io/en/latest/getting_started/pynq_z2_setup.html) for setting up your PYNG-Z2 board**
