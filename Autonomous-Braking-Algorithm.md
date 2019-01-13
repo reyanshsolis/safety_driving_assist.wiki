@@ -38,7 +38,7 @@ goal, but the reality is you’re probably still going to crash.
 An FCA, like an FCM or FCW, will help reduce the severity of a crash. 
 ________________________________________________________________________
 
-##Algorithm :
+## Algorithm :
 
 Using 2D-LiDAR/ RADAR(cheap option)/Stereo camera, distance of the nearest object
 ahead is calculated. (let's this be = x)
