@@ -14,6 +14,8 @@ checkWarning :
 	if Attention Score < 4000
 		Take Control and Slow Down Vehicle
 
+Eyes Aspect Ratio is Configured in first 100 frames according to Driver's Eyes
+agvEAR is set as the average of EAR over the initial 100 frames. 
 
 If Yawn and Blink is not detected in a Frame
 	Attention Score += 60
@@ -31,6 +33,8 @@ Code Flow ->
 read frame from camera
 convert into grayscale 
 identify face landmark using dlib
+
+avgEAR is configured according to Drivers's eyes
 
 yawn detection:
 	distance between lips > yawning threshold
