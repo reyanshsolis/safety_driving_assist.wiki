@@ -40,7 +40,7 @@ ________________________________________________________________________
 
 ##Algorithm :
 
-Using 2D-LiDAR/ RADAR(cheap option), distance of the nearest object
+Using 2D-LiDAR/ RADAR(cheap option)/Stereo camera, distance of the nearest object
 ahead is calculated. (let's this be = x)
 
 Safe Braking Distance is calculated which includes reaction time factor,
